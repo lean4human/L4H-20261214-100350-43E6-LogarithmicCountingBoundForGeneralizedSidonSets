@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $g\\ge 1$ be a fixed integer",
+      "id": "fixed-positive-g",
+      "lean_fragment": "∀ (g : ℕ), 0 < g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且 $A\\subseteq\\mathbb{Z}_{>0}$ 是无限集。",
+      "id": "infinite-positive-set",
+      "lean_fragment": "∀ (A : Set ℕ), 0 ∉ A → A.Infinite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, at most $g$ pairs $(a,a')$ from $A$ satisfy $a+a'=n$ and $a\\le a'$. A representation with $a=a'$ is counted once.",
+      "id": "bounded-sum-representations",
+      "lean_fragment": "(∀ n : ℕ,\n      {p : ℕ × ℕ | p.1 + p.2 = n ∧ p.1 ≤ p.2 ∧ p.1 ∈ A ∧ p.2 ∈ A}.encard ≤ g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。",
+      "id": "closed-initial-segment",
+      "lean_fragment": "(A ∩ Set.Icc 1 N).ncard : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下极限沿正整数 $N$ 取，$\\log$ 是自然对数。",
+      "id": "positive-integer-limit-and-log",
+      "lean_fragment": "(fun N : ℕ =>\n        ENNReal.ofReal\n          (((A ∩ Set.Icc 1 N).ncard : ℝ) * (N : ℝ) ^ (-1 / 2 : ℝ) *\n            (Real.log (N : ℝ)) ^ (1 / 2 : ℝ)))\n      Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty$$",
+      "id": "finite-weighted-liminf",
+      "lean_fragment": "Filter.liminf\n      (fun N : ℕ =>\n        ENNReal.ofReal\n          (((A ∩ Set.Icc 1 N).ncard : ℝ) * (N : ℝ) ^ (-1 / 2 : ℝ) *\n            (Real.log (N : ℝ)) ^ (1 / 2 : ℝ)))\n      Filter.atTop < ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One such bound and one qualifying infinite set for which the weighted count tends to positive infinity would disprove the statement.",
+      "id": "counterexample-and-negation",
+      "lean_fragment": "∀ (g : ℕ), 0 < g →\n  ∀ (A : Set ℕ), 0 ∉ A → A.Infinite →\n    (∀ n : ℕ,\n      {p : ℕ × ℕ | p.1 + p.2 = n ∧ p.1 ≤ p.2 ∧ p.1 ∈ A ∧ p.2 ∈ A}.encard ≤ g) →\n    Filter.liminf\n      (fun N : ℕ =>\n        ENNReal.ofReal\n          (((A ∩ Set.Icc 1 N).ncard : ℝ) * (N : ℝ) ^ (-1 / 2 : ℝ) *\n            (Real.log (N : ℝ)) ^ (1 / 2 : ℝ)))\n      Filter.atTop < ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2c1ac3b46449a1bb95f485828dddf75290415f7",
+  "reading": {
+    "en": {
+      "contribution": "The target states the weighted lower-limit bound for every fixed positive representation bound. A disproof would give one such bound and an infinite set whose weighted count tends to positive infinity.",
+      "credit": "Erdős, Sárközy, and Sós posed the extension in Problem 9. They credit Erdős with the Sidon case in equation (11.1). The Formal Conjectures authors express the representation condition in Lean and record that special case. O’Bryant discusses the broader density question and, in one dimension for sums of two elements, conjectures a weaker bound without the logarithmic factor.",
+      "motivation": "Erdős, Sárközy, and Sós ask whether the logarithmic saving for infinite Sidon sets persists when each sum may have a fixed finite number of representations.",
+      "statement": "Write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Does the inequality\n$$\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty$$\nhold for every infinite $B_2[g]$ set of positive integers and every fixed positive integer $g$? The case $g=2$ is a special case.",
+      "title": "Finiteness of the logarithmically weighted lower limit for generalized Sidon sets"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化每个固定正整数表示上限下的加权计数下极限有穷性。一个合格的无限集合在某个固定上限下加权计数趋于正无穷，就足以否证该目标。",
+      "credit": "Erdős、Sárközy 和 Sós 在第 9 题提出推广，并在式（11.1）处把 Sidon 情形归功于 Erdős。Formal Conjectures 作者给出表示次数条件的 Lean 表达并记录这个特例。O’Bryant 讨论了更广的密度问题，其猜想在一维二元和情形给出无对数因子的较弱结论。",
+      "motivation": "Erdős、Sárközy 和 Sós 问，当每个和允许固定次数的表示时，无限 Sidon 集计数界中的对数节省是否仍然成立。",
+      "statement": "记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。对每个固定的正整数 $g$ 和每个由正整数组成的无限 $B_2[g]$ 集合，下式是否成立？\n$$\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty$$\n其中 $g=2$ 是特例。",
+      "title": "广义 Sidon 集合计数函数的含对数因子下极限是否有穷"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-100350-43E6-LogarithmicCountingBoundForGeneralizedSidonSets",
+  "review_scope": {
+    "boundary_cases": "非降数对包含 (a,a) 且每个对角表示只计一次。A(N) 含端点 N。N=0、1 作为有限前缀不改变 atTop，下极限为零满足原式，下极限为正无穷给出否证。",
+    "correspondence": {
+      "conclusion": "两种语言均要求 A(N)N^(−1/2)(log N)^(1/2) 的下极限严格小于正无穷。等价地，对每个合格 g、A 存在有限 C，任意远的尾部都有一项至多 C。",
+      "correspondence": "冻结 Target.lean 的命题体与同版管理响应逐字一致。KaTeX 0.19.1 的严格模式分别渲染了中英文各 5 个题面公式和 11 个假设公式，双语对应公式的内容及显示模式一致。英文明确写明加权计数趋于正无穷，等价于中文的下极限等于正无穷。",
+      "definitions": "第 346 页（PDF 第 18 页）以满足 a+a′=n、a≤a′ 的 A 内数对定义 B₂[g]，相等加数计一次。第 329 页（PDF 第 1 页）的 A(N) 计入 N。冻结目标以 encard 与闭区间的 ncard 分别表达。",
+      "hypotheses": "先对正整数 g 量化，再对由正整数组成的无限集合 A 量化，最后要求每个 n 的同一无序和表示上限 g。g 在各个截断尺度 N 上固定。",
+      "reviewer": "site-review-vQ3iKPHaPpsXT5k_vLyTHl2SrYTdjWzlzrmKUsB81NU",
+      "scope": "包括 g=1 的已知 Sidon 情形、g=2 的带对数特例及任意更大的固定 g。第 347 页末式仅询问 g=2 的无对数零下极限，同页有限最大基数的渐近式也是独立问题。冻结命题及其否定分别精确对应一般推广的肯定回答与一个全条件反例。",
+      "source_statement": "原刊第 12 节第 9 题第 347 页（PDF 第 19 页）明确询问式（11.1）能否推广到 B₂[2] 或一般的 B₂[g]。第 343 页（PDF 第 15 页）给出被引用的含对数不等式。选择的是明问的推广句，题面以完整公式列出其内容。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib 并定义闭合的 wishpool_target_prop。变量 g、A、n、p、N 都在声明内绑定，无自定义公理、证明占位或外部解答导入。语义核对采用固定原件，内核验收须依据题仓固定提交的必需 CI 与同一运行和尝试的产物。",
+    "domains": "g 和 n 的 Lean 域为自然数，g 显式为正，n=0 时表示集为空。A 是排除了 0 的 Set ℕ。沿自然数 N 的 atTop 取极限，权重在实数中计算，下极限在 ENNReal 中比较。",
+    "nonvacuity": "由三进制展开的唯一性，S={3^k | k≥0} 是无限 B₂[1] 集，故对每个正 g 都存在合格集合。3S∪(3S+1) 是无限 B₂[2] 集，其和 13 恰有两次表示，差值 1 有无穷多次表示。",
+    "preparer": "site-publication-c2c1ac3b46449a1bb95f485828dddf75290415f7",
+    "reviewer": "site-review-vQ3iKPHaPpsXT5k_vLyTHl2SrYTdjWzlzrmKUsB81NU",
+    "source_sha256": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b",
+    "target_digest": "1f7ae7fa67def1a45c324e4c9794e978e5d9d7b3f657e842dd2bcc5ffd083c26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy",
+      "Vera T. Sós"
+    ],
+    "locator": "Section 12, Problem 9, the sentence about extending (11.1), print p. 347 (PDF p. 19). Definition on print p. 346 (PDF p. 18). Inequality (11.1) in Section 11, print p. 343 (PDF p. 15).",
+    "path": "README.md",
+    "prior_credit": "Erdős, Sárközy, and Sós posed the extension. They credit Erdős with the bound for infinite Sidon sets. The Formal Conjectures authors supply the bounded-sum definition and record the Sidon case.",
+    "revision": "c2c1ac3b46449a1bb95f485828dddf75290415f7",
+    "sha256": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b"
+  },
+  "source_digest": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b",
+  "sources": {
+    "README.md": {
+      "sha256": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (g : ℕ), 0 < g →\n  ∀ (A : Set ℕ), 0 ∉ A → A.Infinite →\n    (∀ n : ℕ,\n      {p : ℕ × ℕ | p.1 + p.2 = n ∧ p.1 ≤ p.2 ∧ p.1 ∈ A ∧ p.2 ∈ A}.encard ≤ g) →\n    Filter.liminf\n      (fun N : ℕ =>\n        ENNReal.ofReal\n          (((A ∩ Set.Icc 1 N).ncard : ℝ) * (N : ℝ) ^ (-1 / 2 : ℝ) *\n            (Real.log (N : ℝ)) ^ (1 / 2 : ℝ)))\n      Filter.atTop < ⊤\n)\n",
+    "state": "preparing",
+    "target_digest": "1f7ae7fa67def1a45c324e4c9794e978e5d9d7b3f657e842dd2bcc5ffd083c26"
+  },
+  "target_id": "proposition"
+}
