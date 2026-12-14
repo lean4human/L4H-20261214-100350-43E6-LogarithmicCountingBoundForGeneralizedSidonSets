@@ -22,7 +22,7 @@ Location: Section 12, Problem 9, the sentence about extending (11.1), print p. 3
 
 Erdős, Sárközy, and Sós posed the extension. They credit Erdős with the bound for infinite Sidon sets. The Formal Conjectures authors supply the bounded-sum definition and record the Sidon case.
 
-Previous manuscript commit: `8702007e510b8f913b01f172f9b0c78ae51c2192`
+Previous manuscript commit: `759b3895d5f577acf5cc4015b8c2648650012a33`
 
 ## 中文题名
 
@@ -41,6 +41,14 @@ $$\liminf_{N\to\infty} A(N)\,N^{-1/2}(\log N)^{1/2}<+\infty$$
 ## 中文来源说明
 
 Erdős、Sárközy、Sós 的《On Sum Sets of Sidon Sets, I》（1994）第 12 节第 9 题，印本第 347 页（PDF 第 19 页）。所引式（11.1）在印本第 343 页（PDF 第 15 页）。
+
+## Mathematical value
+
+Asks whether the logarithmically weighted counting function has a finite lower limit for every qualifying infinite set at each fixed positive representation bound. One such bound and one qualifying infinite set for which the weighted count tends to positive infinity would disprove the statement.
+
+## 中文价值说明
+
+形式化对任意固定的正整数表示上限而言，加权计数的下极限是否有穷。只要找到一个上限和一个符合条件的无限集合，使加权计数的下极限等于正无穷，即可否证该命题。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
