@@ -1,3 +1,21 @@
+# Finiteness of the logarithmically weighted lower limit for generalized Sidon sets
+
+## Original statement
+
+Write $A(N)=|A\cap\{1,\ldots,N\}|$. Does the inequality
+$$\liminf_{N\to\infty} A(N)\,N^{-1/2}(\log N)^{1/2}<+\infty$$
+hold for every infinite $B_2[g]$ set of positive integers and every fixed positive integer $g$? The case $g=2$ is a special case.
+
+## Source or original work
+
+Erdős, Sárközy, and Sós, On Sum Sets of Sidon Sets, I (1994), Section 12, Problem 9, print p. 347 (PDF p. 19). The referenced inequality (11.1) is on print p. 343 (PDF p. 15).
+
+## Definitions and assumptions
+
+Let $g\ge 1$ be a fixed integer and $A\subseteq\mathbb{Z}_{>0}$ be infinite. For each positive integer $n$, at most $g$ pairs $(a,a')$ from $A$ satisfy $a+a'=n$ and $a\le a'$. A representation with $a=a'$ is counted once. The limit inferior is over positive integers $N$ and $\log$ is the natural logarithm.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
