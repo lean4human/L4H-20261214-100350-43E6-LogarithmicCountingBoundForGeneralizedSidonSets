@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1f7ae7fa67def1a45c324e4c9794e978e5d9d7b3f657e842dd2bcc5ffd083c26",
       "source": {
-        "revision": "759b3895d5f577acf5cc4015b8c2648650012a33",
+        "revision": "c2c1ac3b46449a1bb95f485828dddf75290415f7",
         "path": "README.md",
-        "sha256": "1e0bb31a083785d5c177a9416d4fa14a2638355f92f0be538a8dfef59e632758",
+        "sha256": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b",
         "authors": [
           "Paul Erdős",
           "András Sárközy",
@@ -30,7 +30,7 @@
         "en": {
           "statement": "Write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Does the inequality\n$$\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty$$\nhold for every infinite $B_2[g]$ set of positive integers and every fixed positive integer $g$? The case $g=2$ is a special case.",
           "title": "Finiteness of the logarithmically weighted lower limit for generalized Sidon sets",
-          "value": "Formalizes the finiteness of the logarithmically weighted lower limit at each fixed positive representation bound. An infinite set with divergent weighted counts at any one such bound would answer the general question in the negative."
+          "value": "Asks whether the logarithmically weighted counting function has a finite lower limit for every qualifying infinite set at each fixed positive representation bound. One such bound and one qualifying infinite set for which the weighted count tends to positive infinity would disprove the statement."
         },
         "zh": {
           "statement": "记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。对每个固定的正整数 $g$ 和每个由正整数组成的无限 $B_2[g]$ 集合，下式是否成立？\n$$\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty$$\n其中 $g=2$ 是特例。",
