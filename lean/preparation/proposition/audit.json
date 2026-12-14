@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "g=0 在蕴涵条件处排除。g=1 是原刊已有结果的边界，代入 g=2 得到印本第 347 页首先点名的带对数特例。",
+      "clause": "fixed-positive-g",
+      "conclusion": "对每个固定上限，命题要求所有合格集合的含对数下极限有穷。各个集合与各个上限可分别取得有限控制量。",
+      "definitions": "原题的 B₂[g] 用正整数 g 表示单一的和表示次数上限。Lean 以自然数及严格正性表达相同的参数域。",
+      "dependencies": "外层只用 Mathlib 自然数上的全称量化、次序与蕴涵。它对应印本第 346 页的上限参数和第 347 页的推广问题。",
+      "hypotheses": "承诺的条件 0 < g 先于集合量化。它等价于原稿的 g≥1，并允许 g=1、g=2 和所有更大的有限上限。",
+      "nonvacuity": "集合 {3^k | k≥0} 是无限正整数集。两幂之和的三进制各位系数至多为二，唯一确定无序对，因此它同时满足所有 g≥1。",
+      "quantifiers": "全称量化的第一个变量是表示上限 g。进入任一个 g 的分支之后，后面的 A、目标和 n 检验均使用同一个 g。",
+      "scope_and_credit": "推广问题由 Erdős、Sárközy、Sós 在第 12 节第 9 题提出。Erdős 的式（11.1）解决 g=1，g=2 的带对数情形也在本目标之内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许最小元素大于一或有任意空的初始截段。含零集合和有限集合由前提过滤，原刊的有限极值问题另有定义。",
+      "clause": "infinite-positive-set",
+      "conclusion": "下极限所用的所有截段都从同一个无限集合 A 取得。形式化保持了原刊关于无限集合的提问。",
+      "definitions": "Set ℕ 的元素是非负整数，0 ∉ A 将其限制为正整数。A.Infinite 指集合本身无限，允许有限截段的项数随 N 变化。",
+      "dependencies": "条件使用 Mathlib 的 Set、集合成员关系与 Set.Infinite。正整数惯例直接取自原刊第 1 节印本第 329 页。",
+      "hypotheses": "排除零和要求无限分别出现于两个蕴涵。后续仍须对同一集合证明全部和的表示数界，才能使用结论。",
+      "nonvacuity": "{3^k | k≥0} 的元素严格递增且全为正数，并且有唯一的无序二元和表示，故同时满足此处与表示次数的前提。",
+      "quantifiers": "对每一个已选定的正整数 g，全称量化一个自然数集合 A。其正性与无限性都作为结论的前提。",
+      "scope_and_credit": "印本第 343 页的式（11.1）明说无限 Sidon 集。第 347 页推广这一无限集合界，并在同页首段另问有限极值渐近式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 的表示集为空，因为两个加数都为正。每个 n 的两个坐标皆不超过 n，故 encard 取有限值。若 1∈A，则 n=2 的 (1,1) 是一个表示。",
+      "clause": "bounded-sum-representations",
+      "conclusion": "只有每个和的表示数都至多为 g 时才推出加权下极限有穷。这个前提约束的是二元和及其表示次数。",
+      "definitions": "二元积元素表示两个加数，成员条件保证两项均来自 A。p.1 ≤ p.2 为每个无序表示选一个非降数对，encard 得到该集合的基数。",
+      "dependencies": "目标直接写出 Mathlib 上的数对、Set.encard 与有限上界比较。固定 Formal Conjectures 第 35–38 行给出同一表示谓词。",
+      "hypotheses": "等式 p.1 + p.2 = n 固定表示的和。p.1 ≤ p.2 允许相等加数，包含了原刊印本第 346 页定义中的对角表示。",
+      "nonvacuity": "令 S={3^k | k≥0}，B=3S∪(3S+1)。和除以三的商确定唯一无序基数对，余数至多给两种偏移分配。3+10=4+9=13 取到两种表示。",
+      "quantifiers": "同一 g 与同一 A 下，条件要求每个自然数 n 的表示数均受界。每次对满足谓词的数对取基数，g 不随 n 改变。",
+      "scope_and_credit": "允许相等加数的 B₂[g] 数学定义出自原刊第 346 页。Formal Conjectures 给出 Lean 表达，并在第 40–56 行连接 B₂[1] 与 IsSidon。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 时区间为空，N=1 时只可能计入 1。闭区间和固定参考使用的 Iio N 至多差一个端点，其加权误差趋零。",
+      "clause": "closed-initial-segment",
+      "conclusion": "被归一化的量逐点等于原刊第 1 节定义的 A(N)。当 N 属于 A 时，N 本身计入当前项。",
+      "definitions": "Set.Icc 1 N 给出含两端的自然数区间。从与 A 的交集取 ncard，将这个自然数基数转成实数后参与乘法。",
+      "dependencies": "只用 Mathlib 的区间、交集、基数与自然数到实数的强制转换。式的计数定义核对到原刊印本第 329 页。",
+      "hypotheses": "A 可以是无限集，但每个闭区间 [1,N] 有限，因此交集取 ncard 的值是实际项数。正整数域与区间左端一致。",
+      "nonvacuity": "若集合包含 1 和 3，例如集合 {3^k | k≥0}，则 A(2)=1、A(3)=2，闭端点的约定在实际计数上可见。",
+      "quantifiers": "对固定的集合 A，每个自然数 N 产生一个截段计数。N 是下极限所用函数的自变量，独立于逐和的变量 n。",
+      "scope_and_credit": "原刊第 1 节的计数上界是 a≤N。固定 Formal Conjectures 的 Sidon 变体对正整数集采用 a<N，端点差乘权后趋零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0、1 是有限前缀，删除这两项不改变 atTop，避免依赖实数幂在零处的特殊定义。其余所有 N 与原问的正整数尾部一致。",
+      "clause": "positive-integer-limit-and-log",
+      "conclusion": "Lean 序列的尾部逐项等于 ℝ 中的原始加权计数。用扩展非负实数取下极限可容纳原问中的正无穷。",
+      "definitions": "Real.log 实现自然对数。实数类型标注使 -1/2 与 1/2 为分数而非自然数除法，两个幂准确实现原式权重。",
+      "dependencies": "目标依赖 Mathlib 的实数幂、Real.log、ENNReal.ofReal 与 Filter.atTop。权重直接对照原刊印本第 343 页的式（11.1）。",
+      "hypotheses": "对 N≥2，N 和 log N 都为正且计数非负，实数乘积有限且非负，ENNReal.ofReal 在整个尾部保持数值与次序。",
+      "nonvacuity": "对任何无限合格 A，从其第一个元素以上的 N 开始，A(N) 为正。在 N≥2 的这一尾部，赋予计数的实数权重也严格为正。",
+      "quantifiers": "Filter.atTop 对自然数 N 的任意充分远尾部取值。两个实数指数都在同一个 N 上计算，集合和表示上限保持固定。",
+      "scope_and_credit": "原刊式（11.1）的对数权重来自归功于 Erdős 的 Sidon 结果。O’Bryant 的猜想 32 沿用无对数的 N^(−1/2) 归一化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限下极限可以为零或任一正的有限值。若某些项或上极限无界，仍须察看各尾部下确界，才能决定本目标。",
+      "clause": "finite-weighted-liminf",
+      "conclusion": "证明 P 即证明普遍有穷性。等价的有限界表述允许有限 C 随 g、A 改变，并要求任意 M 后存在 N≥M 使 F_A(N)≤C。",
+      "definitions": "对扩展非负序列，下极限是各尾部下确界的上确界。⊤ 是 ENNReal 的正无穷，故严格小于它等价于下极限有穷。",
+      "dependencies": "Filter.liminf 在 ENNReal 中采用完全序的下极限。冻结文件只定义 Prop，证明方向需另行提交该 Prop 的内核可检验证明。",
+      "hypotheses": "g 正、A 无限且仅含正整数、每个和的表示数≤g，三类条件均在这一结论之前。尾部权重保值使比较与原式相同。",
+      "nonvacuity": "集合 {3^k | k≥0} 在每个 g≥1 下都合格，且计数是 O(log N)，乘权后趋零。这个例子实际落在 <⊤ 的一侧。",
+      "quantifiers": "每个合格的 g、A 都有自己的下极限。若为有限值，可选一个更大的有限 C，使每条尾部都有一项加权计数≤C。",
+      "scope_and_credit": "第 347 页明确问式（11.1）的推广。沿受控加权计数的子列除以 √log N 可推出同一 g 的无对数零下极限，故同页末式范围较弱。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有一条趋于正无穷的子列时，仍可能有另一条有界子列，故不能以此确定下极限等于 ⊤。充分条件控制每个有限阈值以上的整条尾部。",
+      "clause": "counterexample-and-negation",
+      "conclusion": "英文价值说明直接给出加权计数趋于正无穷，中文用下极限等于正无穷表述。二者等价，足以导出冻结命题的否定。",
+      "definitions": "ENNReal 下极限等于 ⊤ 时，对任意有限阈值 C 均可取某个更大的有限阈值，于是存在整条尾部超过 C。这正是加权计数趋于正无穷。",
+      "dependencies": "冻结声明闭合，可以将反例与阈值证明封装为 wishpool_disproof : ¬ wishpool_target_prop。正式证明方向用 wishpool_solution : wishpool_target_prop。",
+      "hypotheses": "反例仍须有无限、正性及对每个和统一受 g 限制的证明。有限阈值任取，表示次数的 g 在整个过程中保持固定。",
+      "nonvacuity": "原命题的前件确有无限正整数例子，故否证必须给出具有指定增长的合格集合。把 g 取为零或仅构造有限集合都不会产生反例。",
+      "quantifiers": "经典逻辑下，原命题的否定给出一个固定正整数 g 和一个集合 A，连同全部前提的证据。随后对每个有限 C 有一条尾部，其每项都大于 C。",
+      "scope_and_credit": "任取一个固定 g 的有效反例便回答普遍推广问题。固定证据中的 g=1 正面定理、差表示界、弱归一化猜想与构造下界都未给出这种反例。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "286801e7e12b19ab0111c6593d3ba8775fc5277461d1b4e3aa53367e5c4df08b",
+  "repository": "lean4human/L4H-20261214-100350-43E6-LogarithmicCountingBoundForGeneralizedSidonSets",
+  "reviewer_operation": "site-review-vQ3iKPHaPpsXT5k_vLyTHl2SrYTdjWzlzrmKUsB81NU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "审核对象为 L4H-20261214-100350-43E6-LogarithmicCountingBoundForGeneralizedSidonSets 第 6 版。冻结坐标与管理响应的题号、修订和源码链接一致。Target.lean 的 SHA-256 与 targetDigest 一致，声明体和管理响应 leanStatement 逐字一致。双语标题、来源、题面、假设和价值说明均核对到同版稿件。\n\n印本第 329 页定义正整数约定和 A(N)，第 343 页的式（11.1）为无限 Sidon 集的加权下极限有穷性，并将该结果归功于 Erdős。第 346 页定义 B₂[g]，第 347 页原句问式（11.1）向 B₂[2] 乃至 B₂[g] 的推广。紧接的末式只问 g=2 的无对数零下极限。管理引文的第 47 卷第 3 期、第 329–347 页及历史开放分类与印本相符。出版商为 DOI 10.1006/jnth.1994.1040 明列 coverDate 为 1994-06-30，支持原刊的 open-as-of 日期。加法数论对应和表示与密度，研究论文对应载体，开放问题对应提问形式，Erdős 问题对应该来源与 #158 条目家族。固定 PDF 第 1、15、18、19 页及出版商记录为原件。https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf#page=19 https://api.elsevier.com/content/article/pii/S0022314X84710407\n\nO’Bryant 的 arXiv:2607.23795v2 版本记录为 2026-11-09。第 25 页第 5.4 节用至多 g 个加数多重集定义 B_h[g]，记录无限集 g≥2 的密度问题，并点到原刊第 9 题和 #158。猜想 32 的公式在第 26 页，取 d=1、h=2 后为任意固定 g 的无对数零下极限。原问的肯定结论给出加权计数有界的子列，沿该子列除以趋于无穷的 √log N 就得到猜想的这一特化。v2 第 2 页定理 2 的 B_h 假设为唯一表示，取 d=1、h=2 时覆盖 g=1。arXiv 版本页标 CC BY 4.0。管理引文的日期和第 25–26 页足以定位这条后续研究记录。https://arxiv.org/abs/2607.23795v2 https://arxiv.org/pdf/2607.23795v2#page=25\n\n固定的 Formal Conjectures 修订 9bc65daced6ad17f08f3fada894af359ce75c38b 中，第 35–56 行给出表示条件与 g=1 的等价，第 60–62 行是 #158 的无对数 g=2 陈述，第 64–70 行以 sorry 记录 g=1 的对数结果。文件首部标 Apache-2.0。g=1 的数学结果归功于印本所引的 Erdős。固定 #158 快照的题面与末式一致。三个登记的公开查重查询均有 HTTP 200 和空结果，已编号的近邻 L4H-20261214-092918-F37F-ErdosLowerLimitForSetsWithTwoSumRepresentations 对应末式。核对结论限于这组固定公开证据。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/158.lean#L35-L70\n\nO’Bryant 第一部分 v3 第 1 页定理 1 的对数界要求每个正差值的表示次数有界。3S∪(3S+1) 的和表示次数至多二，而差值 1 出现无穷次，说明该定理的前提无法从本题导出。Cilleruelo、Kiss、Ruzsa、Vinuesa 的定理 1.1–1.2 给出 A(N)≫N^(1/2−ε) 及依赖 ε 的 g，已保证的下界乘权后的尺度 N^(−ε)√log N 趋零，无法保证反例要求的正无穷发散。核读范围内未发现解决完整原问的外部成果。https://arxiv.org/pdf/2606.28651v3#page=1 https://arxiv.org/pdf/0911.2870v1#page=2\n\n本次为准入语义复核。KaTeX 0.19.1 共严格渲染 32 处中英文公式。按冻结任务限制，Lean 闭合性和正反方向由源码静态复核，正式内核验收以对应题仓与固定提交的必需 CI 和同一运行、同一尝试的必要回执为准。待提供符合该条件的证明或否证回执时才能认定本站已解。\n\n简报所列 workers/1107-026 路径在本环境缺失，依原始核读登记与逐题实现回执给出的固定路径核读原刊、上游声明及公开证据。原刊 PDF 与上游声明本地文件的 SHA-256 均与登记一致。",
+  "source_digest": "0628e919b45647e09fdd32061732d1b52bbc5fc8c43074ac24ef469f0a85a31b",
+  "target_id": "proposition"
+}
